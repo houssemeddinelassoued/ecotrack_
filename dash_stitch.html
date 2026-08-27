@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EcoTrack Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#4edea3",
+                        "on-surface": "#191c1e",
+                        "surface-tint": "#006c49",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-primary-fixed": "#002113",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-bright": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "on-primary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "primary": "#006c49",
+                        "surface-container-low": "#f2f4f6",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#3c4a42",
+                        "surface-container-high": "#e6e8ea",
+                        "outline-variant": "#bbcabf",
+                        "surface-container": "#eceef0",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "primary-fixed-dim": "#4edea3",
+                        "background": "#f7f9fb",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "outline": "#6c7a71",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#2a3a4f",
+                        "on-primary-container": "#00422b",
+                        "secondary": "#565e74",
+                        "secondary-container": "#dae2fd",
+                        "on-secondary-container": "#5c647a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-container": "#10b981",
+                        "tertiary": "#505f76",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#6ffbbe",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-dim": "#d8dadc",
+                        "tertiary-container": "#94a4bd",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "24px",
+                        "margin-page": "32px",
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "32px",
+                        "gutter": "24px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: theme('spacing.gutter');
+        }
+        .level-1-card {
+            background-color: theme('colors.surface-container-lowest');
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid theme('colors.outline-variant');
+            padding: theme('spacing.container-padding');
+        }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden bg-background font-body-md text-on-background">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-full py-base bg-inverse-surface dark:bg-surface-container-lowest fixed left-0 top-0 w-[280px] shadow-md z-20">
+<div class="px-gutter py-stack-md flex items-center gap-stack-sm mb-stack-lg">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">
+                E
+            </div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-fixed dark:text-primary">EcoTrack IT</h1>
+<p class="font-label-md text-label-md text-secondary-fixed-dim">Precision Ecology</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-base">
+<li>
+<a class="flex items-center gap-4 px-4 py-3 border-l-4 border-primary-fixed bg-on-secondary-fixed-variant text-on-primary-fixed hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#" style="transform: scale(0.98); transition: transform 0.2s;">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant/50 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">memory</span>
+<span class="font-label-md text-label-md">Infrastructure</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant/50 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">devices</span>
+<span class="font-label-md text-label-md">Devices</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant/50 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-label-md text-label-md">Network</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant/50 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-4 py-3 text-secondary-fixed-dim hover:bg-on-secondary-fixed-variant/50 hover:bg-on-secondary-fixed-variant transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-gutter py-stack-md mt-auto">
+<button class="w-full bg-primary-container text-on-primary-container py-3 px-4 rounded-lg font-label-md text-label-md font-bold shadow hover:shadow-md transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export Data
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col md:ml-[280px] h-screen overflow-hidden">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-gutter w-full fixed top-0 right-0 w-[calc(100%-280px)] h-16 bg-surface dark:bg-background border-b border-outline-variant dark:border-outline z-10">
+<div class="flex items-center gap-stack-md">
+<span class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-background md:hidden">EcoTrack IT</span>
+<div class="hidden md:block">
+<h2 class="font-headline-md text-headline-md text-on-surface">Aperçu Général</h2>
+</div>
+<!-- Advanced Filters -->
+<div class="hidden lg:flex items-center gap-stack-sm ml-stack-lg border-l border-outline-variant pl-stack-lg">
+<div class="relative">
+<select class="appearance-none bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-md py-1.5 pl-3 pr-8 hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Tous les sites</option>
+<option>Paris (HQ)</option>
+<option>Lyon</option>
+<option>Data Center 1</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">arrow_drop_down</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm rounded-md py-1.5 pl-3 pr-8 hover:bg-surface-container-high transition-colors cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary">
+<option>Tous les départements</option>
+<option>IT &amp; Infra</option>
+<option>R&amp;D</option>
+<option>Commercial</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-[18px]">arrow_drop_down</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button aria-label="calendar_today" class="text-on-surface-variant hover:text-primary transition-colors opacity-80">
+<span class="material-symbols-outlined">calendar_today</span>
+</button>
+<button aria-label="notifications" class="text-on-surface-variant hover:text-primary transition-colors opacity-80 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button aria-label="help" class="text-on-surface-variant hover:text-primary transition-colors opacity-80">
+<span class="material-symbols-outlined">help</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmsAIWPrsaJ7xFDuCI--mA5Bk4o9oMLNh3zNL5v68nfzMgOBHiBCR3krd0rGjfBPHV4C5GqwIUsazCl8vzKRj8ZSaDvX5TwCnLlnnh3R30RNu1EIYkELCvqp8iSScW3zhaafY6orMlwSCTrJ51Kcm2YKixu73WA8TV2y0gr5fISDFrBEsbTSuDSdcRRQ5_4ByGv6TgYHS758vezIMw08gTI5umVn1MywJCWvY5QPNMqbBzaMZivA"/>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<main class="flex-1 overflow-y-auto mt-16 p-margin-page space-y-stack-lg">
+<!-- Bento Grid Layout for KPIs -->
+<div class="bento-grid">
+<!-- KPI: Empreinte Totale -->
+<div class="col-span-12 md:col-span-4 level-1-card flex flex-col justify-between h-48 group hover:border-primary transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-base">Empreinte Totale</h3>
+<div class="flex items-baseline gap-2">
+<div class="font-display-lg text-display-lg text-on-surface mt-stack-sm">4,520</div>
+<div class="font-body-sm text-body-sm text-secondary">kgCO2</div>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary-container/30 transition-colors">
+<span class="material-symbols-outlined">co2</span>
+</div>
+</div>
+<div class="flex items-end justify-between mt-auto">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-1 rounded-md bg-primary-container/20 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] mr-1">trending_down</span> -12%
+                            </span>
+<span class="font-body-sm text-body-sm text-secondary">vs mois dernier</span>
+</div>
+<!-- Mini Sparkline Placeholder -->
+<div class="w-20 h-8">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 30">
+<path d="M0 25 Q 10 25, 20 20 T 40 15 T 60 20 T 80 10 T 100 5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- KPI: Consommation Énergétique -->
+<div class="col-span-12 md:col-span-4 level-1-card flex flex-col justify-between h-48 group hover:border-tertiary transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-base">Consommation Énergétique</h3>
+<div class="flex items-baseline gap-2">
+<div class="font-display-lg text-display-lg text-on-surface mt-stack-sm">12.4</div>
+<div class="font-body-sm text-body-sm text-secondary">MWh</div>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary-container/20 flex items-center justify-center text-tertiary group-hover:bg-tertiary-container/30 transition-colors">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+</div>
+<div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mt-4 overflow-hidden">
+<div class="bg-tertiary h-2 rounded-full" style="width: 75%"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="font-body-sm text-body-sm text-secondary">Progrès</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">Objectif: 15.0 MWh</span>
+</div>
+</div>
+</div>
+<!-- KPI: Efficacité Serveurs -->
+<div class="col-span-12 md:col-span-4 level-1-card flex flex-col justify-between h-48 group hover:border-primary transition-colors">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-base">Efficacité Serveurs</h3>
+<div class="flex items-baseline gap-2">
+<div class="font-display-lg text-display-lg text-on-surface mt-stack-sm">88%</div>
+</div>
+<div class="font-body-sm text-body-sm text-secondary">PUE Moyen: 1.15</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary-container/30 transition-colors">
+<span class="material-symbols-outlined">dns</span>
+</div>
+</div>
+<div class="flex items-end justify-between mt-auto">
+<span class="inline-flex items-center px-2 py-1 rounded-md bg-primary-container/20 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] mr-1">check_circle</span> Optimal
+                        </span>
+<!-- Mini Sparkline Placeholder -->
+<div class="w-20 h-8">
+<svg class="w-full h-full text-primary" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 100 30">
+<path d="M0 15 Q 10 10, 20 15 T 40 10 T 60 15 T 80 10 T 100 5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Chart and Sidebar Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Main Chart Area -->
+<div class="col-span-12 lg:col-span-8 level-1-card h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-stack-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Aperçu des Émissions</h2>
+<p class="font-body-sm text-body-sm text-secondary">Émissions de CO2 sur les 30 derniers jours</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-surface-container-high border border-outline rounded text-on-surface font-body-sm text-body-sm font-medium shadow-sm">30 Jours</button>
+<button class="px-3 py-1 border border-outline rounded text-secondary hover:bg-surface-container hover:text-on-surface transition-colors font-body-sm text-body-sm">6 Mois</button>
+</div>
+</div>
+<!-- Advanced Visual representation of an area chart -->
+<div class="flex-1 relative border-l border-b border-outline-variant w-full h-full mt-4 flex items-end">
+<!-- Y-Axis Labels -->
+<div class="absolute -left-10 h-full flex flex-col justify-between py-2 text-[10px] text-secondary text-right pr-2 w-10">
+<span>200</span>
+<span>150</span>
+<span>100</span>
+<span>50</span>
+<span>0</span>
+</div>
+<!-- Tooltip Line (Decorative) -->
+<div class="absolute left-[70%] h-full w-px border-l border-dashed border-outline-variant z-10 hidden group-hover:block">
+<div class="absolute -top-2 left-2 bg-inverse-surface text-inverse-on-surface text-xs py-1 px-2 rounded whitespace-nowrap shadow-md">
+                                22 Oct: 120 kgCO2
+                            </div>
+<div class="absolute bottom-[40%] -left-[3px] w-[7px] h-[7px] bg-primary rounded-full border-2 border-surface-container-lowest"></div>
+</div>
+<!-- Area Chart SVG Placeholder -->
+<svg class="w-full h-full group" preserveaspectratio="none" viewbox="0 0 1000 300">
+<defs>
+<lineargradient id="chartGradientAdv" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="theme('colors.primary')" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="theme('colors.primary')" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid lines -->
+<path d="M0 75 H1000 M0 150 H1000 M0 225 H1000" fill="none" opacity="0.5" stroke="theme('colors.outline-variant')" stroke-dasharray="4" stroke-width="1"></path>
+<!-- Chart Area -->
+<path d="M0 250 L100 220 L200 240 L300 180 L400 190 L500 150 L600 160 L700 100 L800 120 L900 80 L1000 60 L1000 300 L0 300 Z" fill="url(#chartGradientAdv)"></path>
+<!-- Chart Line -->
+<path d="M0 250 L100 220 L200 240 L300 180 L400 190 L500 150 L600 160 L700 100 L800 120 L900 80 L1000 60" fill="none" stroke="theme('colors.primary')" stroke-linejoin="round" stroke-width="3"></path>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute -bottom-6 w-full flex justify-between px-2 text-[10px] text-secondary">
+<span>01 Oct</span>
+<span>08 Oct</span>
+<span>15 Oct</span>
+<span>22 Oct</span>
+<span>30 Oct</span>
+</div>
+</div>
+</div>
+<!-- Optimisations Sidebar -->
+<div class="col-span-12 lg:col-span-4 level-1-card flex flex-col h-[400px]">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+                        Optimisations Suggérées
+                    </h2>
+<div class="space-y-stack-md overflow-y-auto pr-2">
+<!-- Recommendation 1 -->
+<div class="p-3 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Passer au Cloud vert</h4>
+<span class="bg-error-container text-on-error-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Impact Fort</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-3">Migrez 30% des charges de travail vers la région eu-west-3 (énergie renouvelable).</p>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                                Appliquer <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Recommendation 2 -->
+<div class="p-3 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Extinction auto des postes</h4>
+<span class="bg-primary-container text-on-primary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Impact Moyen</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-3">Activer la mise en veille prolongée après 19h pour 150 postes inactifs.</p>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                                Configurer <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+<!-- Recommendation 3 -->
+<div class="p-3 border border-outline-variant rounded-lg bg-surface hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-label-md text-label-md font-bold text-on-surface">Optimisation du stockage</h4>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Impact Faible</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary mb-3">Archiver 2TB de données froides sur des disques à faible consommation.</p>
+<button class="text-primary font-label-md text-label-md hover:underline flex items-center gap-1">
+                                Analyser <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Breakdown Section -->
+<div class="bento-grid">
+<div class="col-span-12 level-1-card">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Sources d'Émissions Principales</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Source 1 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">dns</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Serveurs sur site</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">45%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+</div>
+<span class="font-body-sm text-[12px] text-secondary">2,034 kgCO2</span>
+</div>
+<!-- Source 2 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">cloud</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Services Cloud</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">35%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mb-1">
+<div class="bg-tertiary h-2 rounded-full" style="width: 35%"></div>
+</div>
+<span class="font-body-sm text-[12px] text-secondary">1,582 kgCO2</span>
+</div>
+<!-- Source 3 -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">devices</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Postes Utilisateurs</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">20%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mb-1">
+<div class="bg-secondary h-2 rounded-full" style="width: 20%"></div>
+</div>
+<span class="font-body-sm text-[12px] text-secondary">904 kgCO2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom spacing -->
+<div class="h-stack-lg"></div>
+</main>
+</div>
+</body></html>

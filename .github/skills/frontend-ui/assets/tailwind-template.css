@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/*
+ * EcoTrack UI entry point.
+ * Keep component presentation in Tailwind utility classes.
+ * Add custom CSS only when a browser-level concern cannot be expressed with Tailwind.
+ */

@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: ecotrack-backend
+  datasource:
+    url: ${ECOTRACK_DB_URL:jdbc:sqlserver://localhost:1433;databaseName=ecotrack;encrypt=true;trustServerCertificate=true}
+    username: ${ECOTRACK_DB_USERNAME:sa}
+    password: ${ECOTRACK_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+server:
+  port: ${PORT:8080}

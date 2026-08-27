@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${ECOTRACK_DB_URL:jdbc:postgresql://localhost:5432/ecotrack}
+    username: ${ECOTRACK_DB_USERNAME:ecotrack_app}
+    password: ${ECOTRACK_DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  flyway:
+    locations: classpath:db/migration/postgresql
+    default-schema: dbo
