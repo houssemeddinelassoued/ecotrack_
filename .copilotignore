@@ -1,0 +1,32 @@
+# Copilot ignore example for EcoTrack
+# Use gitignore-style patterns for files that Copilot should not read or index.
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/*secret*
+**/*credentials*
+
+# Build and generated files
+backend/target/
+**/build/
+**/out/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+**/.cache/
+
+# IDE and operating-system metadata
+.vscode/settings.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Dependencies and generated frontend assets
+node_modules/
+coverage/
+dist/
